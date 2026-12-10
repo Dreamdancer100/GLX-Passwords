@@ -8,7 +8,7 @@
 
 *Recognizes login forms, fills them in and saves new logins to the Passwords app of your own Nextcloud.* ⚡
 
-![Platform](https://img.shields.io/badge/Platform-OS_Independent-0078D6) ![License](https://img.shields.io/badge/License-Trial-success) ![Languages](https://img.shields.io/badge/Languages-DE_|_EN-blue) ![made by](https://img.shields.io/badge/made_by-Dreamdancer100-ff69b4)
+![Platform](https://img.shields.io/badge/Platform-OS_Independent-0078D6) ![License](https://img.shields.io/badge/License-free-success) ![Languages](https://img.shields.io/badge/Languages-DE_|_EN-blue) ![made by](https://img.shields.io/badge/made_by-Dreamdancer100-ff69b4)
 
 </div>
 
@@ -171,9 +171,9 @@ GLX Passwords also fills in personal form data. It is stored in your Nextcloud i
 
 ---
 
-## 🧪 Trial & License
+## 🆓 Free
 
-See [glx-tools.de](https://glx-tools.de).
+GLX Passwords is free. See [glx-tools.de](https://glx-tools.de/product/glx-passwords/).
 
 ---
 

@@ -8,7 +8,7 @@
 
 *Erkennt Anmeldeformulare, füllt sie aus und speichert neue Zugangsdaten in der Passwords-App deiner eigenen Nextcloud.* ⚡
 
-![Platform](https://img.shields.io/badge/Platform-OS_Independent-0078D6) ![License](https://img.shields.io/badge/License-Test-success) ![Languages](https://img.shields.io/badge/Languages-DE_|_EN-blue) ![made by](https://img.shields.io/badge/made_by-Dreamdancer100-ff69b4)
+![Platform](https://img.shields.io/badge/Platform-OS_Independent-0078D6) ![License](https://img.shields.io/badge/License-kostenlos-success) ![Languages](https://img.shields.io/badge/Languages-DE_|_EN-blue) ![made by](https://img.shields.io/badge/made_by-Dreamdancer100-ff69b4)
 
 </div>
 
@@ -171,9 +171,9 @@ GLX Passwords füllt auch persönliche Formulardaten aus. Gespeichert werden sie
 
 ---
 
-## 🧪 Testzeitraum & Lizenz
+## 🆓 Kostenlos
 
-Siehe [glx-tools.de](https://glx-tools.de).
+GLX Passwords ist kostenlos. Siehe [glx-tools.de](https://glx-tools.de/product/glx-passwords/).
 
 ---
 
