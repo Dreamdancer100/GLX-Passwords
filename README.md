@@ -84,6 +84,86 @@ Clear settings with cards, several colour themes and built-in help. Connection, 
 
 ---
 
+<!-- glx-inhalt:start -->
+## 🔍 What's inside
+
+As of version **3.9.8** (2026-12-03).
+
+### ☁️ Two server types
+
+| Server type | How you connect | Where your passwords live |
+|---|---|---|
+| **Nextcloud Passwords** | Server address, user name and an **app password** from Nextcloud (Settings → Security → Devices & sessions) | In the Passwords app of your own Nextcloud |
+| **GLX Cloud** | "Sign in via GLX Cloud" button: you confirm on your GLX Cloud sign-in page and the add-on stores the access itself | In the Password module of your GLX Cloud, encrypted in the **vault** |
+
+- 🔐 GLX Cloud vault: unlocked with a separate **vault password** (not the cloud password). Encryption happens in the add-on with **PBKDF2-SHA256** and **AES-256-GCM**.
+- 💾 Optionally save the vault password permanently (only the vault key is kept in the Firefox profile), or remove it again with "Forget vault on this PC".
+- 🔓 If the vault is locked when you save, you unlock it right in the save bar ("Unlock and save").
+
+### 🔑 Sign in, fill in, save
+
+- 🧩 Detects login forms, including **multi-step logins** with user name and password on separate pages.
+- 🚫 Fields for one-time codes (OTP, 2FA, TAN), captchas, coupons, IBAN/BIC and search boxes are deliberately **not** treated as login fields.
+- 📋 **Suggestion list** when you click into the user name field: most recently used entries on top, **at most 8** at a time. Typing narrows the list, so everyone in the family finds their own account.
+- 🗑️ Bin icon on every row: after a confirmation the entry goes to the Passwords app's trash, not gone for good.
+- 💬 If there is nothing for a page yet, the list says so clearly.
+- 💾 **Save bar** at the top right after logging in with new or changed data: choose name and target folder, save as a new entry or update an existing one. Then "Saved ✓" shows briefly.
+- ⚠️ If saving fails, the bar names the reason (vault locked, server error, no connection). If the server does not answer, a message appears after **15 seconds**.
+- ➕ Create a **new password** right in the toolbar window: website, user name, password, folder.
+- 📂 **Folders and tags** for your logins.
+- 🔕 **"Never ask here"** per site. The "Sites without prompt" list in the settings undoes it.
+- 🧹 Optionally turn off **Firefox's form history** (the menu with the clock icon) on the fields GLX Passwords handles.
+- 🤝 Runs alongside Firefox's own password manager without you changing anything.
+
+### 🧾 User data: address forms in one click
+
+GLX Passwords also fills in personal form data. It is stored in your Nextcloud in the folder **"Benutzer-Daten"**, as separate custom fields of the entry and also in its notes.
+
+| Area | Fields |
+|---|---|
+| Person | Salutation, first name, middle name, last name, name, birthday |
+| Company and address | Company, street, house number, address line 2, postcode, city, state, country |
+| Contact | Email, phone, phone 2, website |
+
+- 🖱️ Click into a data field to see your profile, **one click fills the whole form**. Number fields and drop-downs (e.g. country) are recognised too.
+- 👨‍👩‍👧 **Several people**: every name gets its own profile, you pick the right person in the drop-down.
+- ✏️ If you change a value later, the bar offers "Update" and only changes the affected fields.
+- 🌐 User data works on **every site** with matching fields. A lone link field deliberately triggers nothing.
+
+### 🔐 Master password (optional)
+
+- Off by default. When switched on (at least **6 characters**) your access is stored encrypted; the master password itself is never saved.
+- Unlock once per Firefox session, right in the website's login field or in the toolbar window. **"Lock now"** button.
+- 🗝️ **Recovery key** (format `GLXPW-XXXX-…`): shown once, save it as a file or copy it. After use it is replaced by a new one.
+- "Reset access" if nothing else works. Your passwords in the cloud are not affected.
+
+### 📥 Import, back up, check
+
+- 📥 **Import Firefox passwords**: pick the CSV file from `about:logins`, choose a target folder, "Check file" shows how many entries are new and how many are already in the cloud, then "Start import" with a progress bar. The file is only read in memory.
+- 💾 **Back up settings**: export server, user name, app password, colour scheme and debug setting as a JSON file and import them again.
+- 📋 **Log**: view, download as `.txt`, clear; optionally also in the toolbar window.
+
+### 🎨 Colour schemes
+
+**6 designs**: Dark (default), Light, Blue, Red, Green and Orange. They colour suggestion lists, save bars, toolbar window, settings and help.
+
+### 📋 Key facts
+
+| | |
+|---|---|
+| Browser | Firefox 140 or later, Firefox for Android 142 or later |
+| Interface | German |
+| Settings | Cards in up to 3 columns, explanations as tooltips on every heading |
+| Help | Built-in guide with 14 sections, each jumps to the matching settings card |
+
+### 🤝 Working with other GLX programs
+
+- ☁️ **GLX Senden An** connects to the same Nextcloud, also with its own app password. You set up both add-ons the same way.
+
+<!-- glx-inhalt:end -->
+
+---
+
 ## 🧩 Requirements
 
 - Firefox

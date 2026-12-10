@@ -84,6 +84,86 @@ Ein Master-Passwort sperrt den Zugriff, bis Firefox geschlossen wird. GLX Passwo
 
 ---
 
+<!-- glx-inhalt:start -->
+## 🔍 Was steckt drin
+
+Stand: Version **3.9.8** vom 03.12.2026.
+
+### ☁️ Zwei Server-Arten
+
+| Server-Art | So verbindest du dich | Wo die Passwörter liegen |
+|---|---|---|
+| **Nextcloud Passwords** | Server-Adresse, Benutzername und ein **App-Passwort** aus Nextcloud (Einstellungen → Sicherheit → Geräte & Sitzungen) | In der Passwords-App deiner eigenen Nextcloud |
+| **GLX Cloud** | Knopf „Über die GLX Cloud anmelden“: Du bestätigst auf der Anmeldeseite deiner GLX Cloud, das Add-on trägt den Zugang selbst ein | Im Modul Passwort deiner GLX Cloud, verschlüsselt im **Tresor** |
+
+- 🔐 GLX-Cloud-Tresor: entsperrt mit einem eigenen **Tresor-Passwort** (nicht das Cloud-Passwort). Verschlüsselt wird im Add-on mit **PBKDF2-SHA256** und **AES-256-GCM**.
+- 💾 Tresor-Passwort auf Wunsch dauerhaft speichern (nur der Tresorschlüssel liegt im Firefox-Profil) oder mit „Tresor auf diesem PC vergessen“ wieder entfernen.
+- 🔓 Ist der Tresor beim Speichern gesperrt, entsperrst du ihn direkt in der Speicherleiste („Entsperren und speichern“).
+
+### 🔑 Anmelden, ausfüllen, speichern
+
+- 🧩 Erkennt Anmeldeformulare, auch **mehrstufige Anmeldungen** mit Benutzername und Passwort auf getrennten Seiten.
+- 🚫 Felder für Einmalcodes (OTP, 2FA, TAN), Captchas, Gutscheine, IBAN/BIC und Suchfelder werden bewusst **nicht** als Anmeldefeld behandelt.
+- 📋 **Vorschlagsliste** beim Klick ins Benutzername-Feld: zuletzt benutzte Einträge oben, **höchstens 8** auf einmal. Tippen grenzt die Liste ein, so findet jeder in der Familie sein eigenes Konto.
+- 🗑️ Papierkorb-Symbol in jeder Zeile: Der Eintrag wandert nach Rückfrage in den Papierkorb der Passwords-App, nicht endgültig weg.
+- 💬 Gibt es für eine Seite noch nichts, sagt die Liste das ausdrücklich.
+- 💾 **Speicherleiste** oben rechts nach einer Anmeldung mit neuen oder geänderten Daten: Name und Zielordner wählen, als neuen Eintrag speichern oder einen vorhandenen aktualisieren. Danach kurz „Gespeichert ✓“.
+- ⚠️ Klappt das Speichern nicht, nennt die Leiste den Grund (Tresor gesperrt, Server-Fehler, keine Verbindung). Antwortet der Server nicht, kommt nach **15 Sekunden** eine Meldung.
+- ➕ **Neues Passwort** direkt im Symbolleisten-Fenster anlegen: Webseite, Benutzername, Passwort, Ordner.
+- 📂 **Ordner und Tags** für deine Zugänge.
+- 🔕 **„Nie hier fragen“** je Seite. Die Liste „Seiten ohne Nachfrage“ in den Einstellungen hebt das wieder auf.
+- 🧹 Wahlweise den **Formularverlauf von Firefox** (Menü mit dem Uhrsymbol) auf den bedienten Feldern abschalten.
+- 🤝 Läuft neben dem Firefox-eigenen Passwortmanager, ohne dass du etwas umstellen musst.
+
+### 🧾 Benutzer-Daten: Adressformulare mit einem Klick
+
+GLX Passwords füllt auch persönliche Formulardaten aus. Gespeichert werden sie in deiner Nextcloud im Ordner **„Benutzer-Daten“**, als einzelne Zusatzfelder des Eintrags und zusätzlich in den Notizen.
+
+| Bereich | Felder |
+|---|---|
+| Person | Anrede, Vorname, Zweiter Name, Nachname, Name, Geburtstag |
+| Firma und Adresse | Firma, Straße, Hausnummer, Adresszusatz, PLZ, Ort, Bundesland, Land |
+| Kontakt | E-Mail, Telefon, Telefon 2, Webseite |
+
+- 🖱️ Klick in ein Datenfeld zeigt dein Profil, **ein Klick füllt das ganze Formular**. Auch Zahlenfelder und Auswahllisten (z. B. Land) werden erkannt.
+- 👨‍👩‍👧 **Mehrere Personen**: Jeder Name bekommt sein eigenes Profil, du wählst im Auswahlfeld die richtige Person.
+- ✏️ Änderst du später einen Wert, bietet die Leiste „Aktualisieren“ an und ändert nur die betroffenen Felder.
+- 🌐 Benutzer-Daten gelten auf **jeder Seite** mit passenden Feldern. Ein einzelnes Link-Feld löst bewusst nichts aus.
+
+### 🔐 Hauptpasswort (freiwillig)
+
+- Ab Werk aus. Eingeschaltet (mindestens **6 Zeichen**) wird dein Zugang verschlüsselt abgelegt, das Hauptpasswort selbst wird nirgends gespeichert.
+- Einmal pro Firefox-Sitzung entsperren, direkt im Anmeldefeld der Webseite oder im Symbolleisten-Fenster. Knopf **„Jetzt sperren“**.
+- 🗝️ **Wiederherstellungsschlüssel** (Form `GLXPW-XXXX-…`): wird einmalig angezeigt, als Datei speichern oder kopieren. Nach dem Benutzen wird er durch einen neuen ersetzt.
+- „Zugang zurücksetzen“, falls gar nichts mehr geht. Deine Passwörter in der Cloud bleiben davon unberührt.
+
+### 📥 Übernehmen, sichern, prüfen
+
+- 📥 **Firefox-Passwörter übernehmen**: CSV-Datei aus `about:logins` wählen, Zielordner wählen, „Datei prüfen“ zeigt, wie viele Einträge neu sind und wie viele schon in der Cloud stehen, dann „Import starten“ mit Fortschrittsbalken. Die Datei wird nur im Arbeitsspeicher gelesen.
+- 💾 **Einstellungen sichern**: Server, Benutzername, App-Passwort, Farbschema und Debug-Einstellung als JSON-Datei exportieren und wieder importieren.
+- 📋 **Protokoll**: ansehen, als `.txt` herunterladen, leeren; auf Wunsch auch im Symbolleisten-Fenster.
+
+### 🎨 Farbschemata
+
+**6 Designs**: Dark (Standard), Light, Blue, Red, Green und Orange. Sie färben Vorschlagslisten, Speicherleisten, Symbolleisten-Fenster, Einstellungen und Hilfe.
+
+### 📋 Eckdaten
+
+| | |
+|---|---|
+| Browser | Firefox ab 140, Firefox für Android ab 142 |
+| Oberfläche | Deutsch |
+| Einstellungen | Karten in bis zu 3 Spalten, Erklärungen als Tooltip an jeder Überschrift |
+| Hilfe | Eingebaute Anleitung mit 14 Abschnitten, jeder springt zur passenden Einstellungskarte |
+
+### 🤝 Zusammenspiel mit anderen GLX Programmen
+
+- ☁️ **GLX Senden An** verbindet sich mit derselben Nextcloud, ebenfalls über ein eigenes App-Passwort. Beide Add-ons richtest du auf dieselbe Weise ein.
+
+<!-- glx-inhalt:end -->
+
+---
+
 ## 🧩 Systemanforderungen
 
 - Firefox
